@@ -1,0 +1,22 @@
+Dataset Name: Flank wear of CNC lathe tool insert Dataset
+
+Publisher: drganeshkumars
+
+Source: Kaggle
+
+Dataset URL:
+https://www.kaggle.com/datasets/drganeshkumars/flank-wear-of-cnc-lathe-tool-insert-dataset
+
+Download Date: 2026-12-20
+
+License: Unknown
+
+Description:
+Dataset for predicting CNC lathe tool flank wear
+using machining parameters.
+
+Project Title:
+CNC Lathe Tool Flank Wear Prediction
+
+Machine Learning Task:
+Regression

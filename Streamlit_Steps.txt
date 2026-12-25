@@ -68,7 +68,7 @@ Change Feed Rate to 1.50 and keep the other inputs fixed.
 The project model returned approximately 1.6756.
 These are model predictions. A real measurement is needed to verify a new prediction.
 
-This is the application link: https://cnc-tool-wear-prediction-ndmbskn3qqdcnffamqk7bl.streamlit.app/
+This is the application link:  https://cnc-tool-wear-prediction-ndmbskn3qqdcnffamqk7bl.streamlit.app/
 
 Note
 The model was trained in Colab. If loading fails due to a scikit-learn version

@@ -1,0 +1,73 @@
+CNC Tool Wear Prediction - Streamlit Steps
+
+1. Save the trained model in Google Colab
+After training the Linear Regression model, run:
+
+import joblib
+from google.colab import files
+
+joblib.dump(model, "cnc_wear_model.pkl")
+files.download("cnc_wear_model.pkl")
+
+2. Prepare the project folder
+Place cnc_wear_model.pkl and app.py in the same folder as requirements.txt.
+
+3. Create app.py
+Copy the following code into app.py:
+
+import streamlit as st
+import pandas as pd
+import joblib
+from pathlib import Path
+
+model_path = Path(__file__).parent / "cnc_wear_model.pkl"
+model = joblib.load(model_path)
+
+st.title("CNC Tool Wear Prediction")
+st.write("Predict CNC lathe tool flank wear.")
+
+feed = st.number_input("Feed Rate", 0.3, 2.0, 1.2, 0.1)
+depth = st.number_input("Depth of Cut (mm)", 0.25, 2.0, 1.0, 0.05)
+speed = st.number_input("Spindle Speed (rpm)", 250, 1500, 800, 1)
+
+if st.button("Predict Flank Wear"):
+    data = pd.DataFrame({
+        "Feed_rate": [feed],
+        "Depth_of_cut": [depth],
+        "Speed_rpm": [speed]
+    })
+
+    prediction = model.predict(data)[0]
+    st.metric("Predicted Flank Wear", f"{prediction:.4f}")
+
+    if prediction < 0:
+        st.warning("Negative wear is not physically meaningful.")
+
+4. Install dependencies on Windows
+Install Python 3.12 and enable Add python.exe to PATH during installation.
+Open the project folder in File Explorer. Press Ctrl+L, type cmd and press Enter.
+In CMD, run:
+
+python -m pip install -r requirements.txt
+
+The requirements.txt file includes streamlit, pandas, scikit-learn and joblib,
+along with the other project libraries. Wait for installation to finish.
+
+5. Run the app
+In the same CMD window, run:
+
+python -m streamlit run app.py
+
+Open the local URL shown in CMD if the browser does not open automatically.
+Keep CMD open while using the app. Press Ctrl+C in CMD to stop it.
+
+6. Test the prediction
+Enter Feed Rate = 1.20, Depth of Cut = 1.00 and Spindle Speed = 800.
+Click Predict Flank Wear. The project model returned approximately 1.2525.
+Change Feed Rate to 1.50 and keep the other inputs fixed.
+The project model returned approximately 1.6756.
+These are model predictions. A real measurement is needed to verify a new prediction.
+
+Note
+The model was trained in Colab. If loading fails due to a scikit-learn version
+mismatch, use the same scikit-learn version used for training and re-save the model.

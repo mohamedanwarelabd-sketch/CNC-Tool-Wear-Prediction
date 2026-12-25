@@ -1,0 +1,24 @@
+Data Dictionary
+
+Trial
+Type: Integer
+Description: Trial identification number.
+
+Feed_rate
+Type: Float
+Description: Rate at which the cutting tool advances.
+
+Depth_of_cut
+Type: Float
+Description: Depth of material removed in a cutting pass.
+Unit: mm
+
+Speed_rpm
+Type: Integer
+Description: Spindle rotational speed.
+Unit: rpm
+
+Flank_wear
+Type: Float
+Description: Wear on the flank surface of the cutting tool.
+Role: Target variable for regression.
